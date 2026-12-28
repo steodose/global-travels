@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Global Travels</title>
+  <meta name="description" content="A map and list of trips around the world.">
+  <script>
+    // ?embed=1 : no page header, always light, reports its height to the host page.
+    (function () {
+      var root = document.documentElement, theme = null;
+      if (new URLSearchParams(location.search).get('embed') === '1') { root.classList.add('embed'); return; }
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme === 'dark') root.dataset.theme = 'dark';
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="assets/passport.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap" id="app">
+    <div class="topbar" role="radiogroup" aria-label="Appearance">
+      <b>Appearance</b>
+      <span class="radio">
+        <label><input type="radio" name="theme" value="light">Light</label>
+        <label><input type="radio" name="theme" value="dark">Dark</label>
+      </span>
+    </div>
+
+    <header class="hdr">
+      <div class="hdr-main">
+        <img class="hdr-logo" src="assets/passport.png" alt="">
+        <div>
+          <h1>Global Travels</h1>
+          <div class="eyebrow">Between the Pipes · Travel Dashboard</div>
+        </div>
+      </div>
+      <span class="pill" id="through" hidden></span>
+    </header>
+
+    <p id="error" class="card" role="alert" hidden></p>
+
+    <main id="dashboard">
+      <div class="controls">
+        <div class="control">
+          <label for="year">Year</label>
+          <select id="year"><option value="">All years</option></select>
+        </div>
+        <div class="control" role="radiogroup" aria-labelledby="mode-label">
+          <span class="control-label" id="mode-label">Type</span>
+          <span class="radio">
+            <label><input type="radio" name="mode" value="" checked>All</label>
+            <label><input type="radio" name="mode" value="flight">Flights</label>
+            <label><input type="radio" name="mode" value="train">Trains</label>
+          </span>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis" aria-live="polite"></div>
+
+      <section class="card" aria-labelledby="map-title">
+        <h2 id="map-title"></h2>
+        <p class="hint">
+          <span class="sw flight"></span>Flight <span class="sw train"></span>Train
+          · Hover a route for details; select a trip in the table to highlight it.
+        </p>
+        <div class="map-wrap">
+          <div id="map" role="img" aria-label="Map of routes traveled. The same trips are listed in the table below."></div>
+          <div class="map-buttons">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="zoom-reset" aria-label="Reset map view">↺</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="trips-title">
+        <h2 id="trips-title"></h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>From</th><th>To</th><th>Dep</th><th>Arr</th><th>Type</th><th>Notes</th><th class="num">Miles</th></tr></thead>
+            <tbody id="trips"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn" id="more" hidden></button>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="years-title">
+          <h2 id="years-title">Miles by year</h2>
+          <p class="hint">Select a bar to filter to that year; select it again to clear.</p>
+          <div class="bars" id="years"></div>
+        </section>
+        <section class="card" aria-labelledby="cities-title">
+          <h2 id="cities-title">Most visited cities</h2>
+          <p class="hint">Number of trips that started or ended there, not counting home.</p>
+          <div class="bars" id="cities"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="ftr">
+      <a class="btp-badge" href="https://betweenthepipes.substack.com" target="_blank" rel="noopener"><img src="assets/btp-logo.png" alt="Between the Pipes"></a>
+      <div>
+        <div>A <a href="https://betweenthepipes.substack.com" target="_blank" rel="noopener"><strong>Between the Pipes</strong></a> project by
+          <a href="https://stephanteodosescu.com" target="_blank" rel="noopener">Stephan Teodosescu</a> · Great-circle distances · Built with Plotly</div>
+        <div class="socials">
+          <a href="https://betweenthepipes.substack.com" target="_blank" rel="noopener">Substack</a>
+          <a href="https://stephanteodosescu.com" target="_blank" rel="noopener">Website</a>
+          <a href="https://twitter.com/steodosescu" target="_blank" rel="noopener">X / Twitter</a>
+          <a href="https://github.com/steodose" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-map-dist-min@4.4.0/plotly-map.min.js"
+          integrity="sha384-plDG6hh6L+gr67fzDrub2rH17F/MqCRWbhyj6QiCOBxMIGNkIaTTjrhqzBK4tfjr" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>

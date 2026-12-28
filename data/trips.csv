@@ -1,0 +1,45 @@
+id,year,month,from,to,mode,round_trip,notes
+1,2022,9,SFO,ORD,flight,yes,First trip & Danielle's first time meeting Sven
+2,2022,11,SJC,PHX,flight,yes,Scottsdale and Chill
+3,2022,11,SJC,OGG,flight,yes,Dollie's!
+4,2023,5,SJC,SNA,flight,yes,Disney Wedding
+5,2023,5,SJC,JFK,flight,yes,"Dave Chappelle, Yankees, SoHo life, Il Gattapadrdo, Succession vibes"
+6,2023,8,SJC,SAN,flight,yes,"Carlsbad Wedding, Birthplace of Vuori Shreds, Padres vs Dodgers"
+7,2023,9,SJC,HNL,flight,yes,Mai Tai Bar
+8,2023,9,SFO,ORD,flight,yes,Meeting Sven's parents
+9,2023,12,SFO,BCN,flight,no,Winter vacation to Barcelona and Madrid
+10,2023,12,BCN,PMI,flight,yes,Plane day trip
+11,2024,1,BCN,MAD,train,no,Renfe!
+12,2024,1,MAD,SFO,flight,no,Trip home
+13,2024,2,SJC,PHX,flight,yes,Waste Management Golf Tournament
+14,2024,5,SJC,IND,flight,yes,Indiana University Grad
+15,2024,7,SJC,ORD,flight,yes,4th of July @ the Cubs game
+16,2024,8,SFO,OTP,flight,no,Trip to Romania
+17,2024,9,OTP,MXP,flight,no,"Bellagio, Bellagio!"
+18,2024,9,COM,FLR,train,no,Frecciarossa
+19,2024,9,FCO,SFO,flight,no,Tuscany for Ellie + David wedding
+20,2024,12,MUC,VIE,train,no,Christmas in Europe!
+21,2025,1,SJC,PHX,flight,no,Sam & Luke's Bachelor + Bachelorette Parties
+22,2025,5,SJC,DFW,flight,no,One night stand in Big D
+23,2025,5,DFW,SJD,flight,no,Dipping our toes in Cabo
+24,2025,5,SJD,SJC,flight,no,Flew with the Currys
+25,2025,5,SJC,PHX,flight,yes,Talking Rock
+26,2025,7,SFO,ORD,flight,no,Cubs 4th of July Tarps Off
+27,2025,7,ORD,SJC,flight,no,Cubs 4th of July Tarps Off
+28,2025,10,SFO,EWR,flight,yes,Alpaca Wedding
+29,2025,11,SFO,ORD,flight,yes,Stephan's birthday in Chicago
+30,2025,11,SFO,NRT,flight,yes,Mochi-sama <3 Shinkansen-sama
+31,2025,12,SJC,MDW,flight,no,Danielle's first horizontal snow day
+32,2026,1,ORD,SFO,flight,no,Danielle's first horizontal snow day
+33,2026,1,SFO,MEX,flight,yes,CDMX engagement!
+34,2026,4,OAK,LIH,flight,no,Kauai chickens
+35,2026,4,LIH,SFO,flight,no,Kauai chickens
+36,2026,6,SFO,ORD,flight,no,Go Cats!
+37,2026,6,ORD,BOS,flight,no,"Went to ""Scotland!"""
+38,2026,6,BOS,SFO,flight,no,"Went to ""Scotland!"""
+39,2026,7,SFO,PDX,flight,no,Fish Gutted
+40,2026,8,PDX,SJC,flight,no,Fish Gutted
+41,2026,10,LHR,BCN,flight,no,Lauren & Horea's Wedding!
+42,2026,10,BCN,EAS,flight,no,Pintxos time
+43,2026,10,BIO,LGW,flight,no,The last stop of Castle-palooza
+44,2026,10,LHR,SFO,flight,no,The last stop of Castle-palooza
