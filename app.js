@@ -290,6 +290,30 @@
     Plotly.relayout('map', { 'map.zoom': Math.max(-0.4, Math.min(12, zoom + step)) });
   }
 
+  // ── Info popover: hover or focus shows it, click or tap pins it ──
+  function setupInfo() {
+    const root = $('info'), btn = $('info-btn'), pop = $('info-pop');
+    let pinned = false, timer;
+    const show = open => {
+      clearTimeout(timer);
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (!open) pinned = false;
+    };
+    const mouseOnly = fn => e => { if (e.pointerType === 'mouse') fn(); };
+    // The short delay lets the pointer cross the gap from the icon to the text.
+    const leave = mouseOnly(() => { if (!pinned) timer = setTimeout(show, 200, false); });
+    btn.addEventListener('pointerenter', mouseOnly(() => show(true)));
+    pop.addEventListener('pointerenter', mouseOnly(() => clearTimeout(timer)));
+    btn.addEventListener('pointerleave', leave);
+    pop.addEventListener('pointerleave', leave);
+    btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) show(true); });
+    btn.addEventListener('blur', () => { if (!pinned) show(false); });
+    btn.addEventListener('click', () => { pinned = !pinned; show(pinned); });
+    document.addEventListener('pointerdown', e => { if (!root.contains(e.target)) show(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
+  }
+
   // ── Embedding: tell the host page how tall we are ───────────
   if (EMBED && window.parent !== window) {
     new ResizeObserver(() => {
@@ -319,6 +343,7 @@
       $('zoom-in').onclick = () => zoomBy(1);
       $('zoom-out').onclick = () => zoomBy(-1);
       $('zoom-reset').onclick = () => { const list = visible(), f = fit(list.length ? list : trips); Plotly.relayout('map', { 'map.zoom': f.zoom, 'map.center': f.center }); };
+      setupInfo();
       draw();
     } catch (err) {
       console.error(err);
